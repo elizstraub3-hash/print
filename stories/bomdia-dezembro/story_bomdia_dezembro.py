@@ -1,5 +1,5 @@
 """Story motion 'Bom dia, Dezembro!' — descontraído, clima natalino (emojis nativos, sem brilho artificial).
-Foto: solitário no cetim (serena-classico/fotos/anel-12, pixels nativos, só recorte). Texto no alto, anel a partir de y~1300."""
+Foto: mão com 3 anéis + caneca + cartão Shimmer (Drive: Shimmer_Fundo_Story_Tres_Aneis, pixels nativos). Texto na parede, joias a partir de y~1210."""
 import sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -12,15 +12,27 @@ W, H, FPS, DUR = 1080, 1920, 30, 11.0
 INK = (58, 45, 34); BR = (118, 88, 38)
 IV = np.array([250, 247, 241], np.float32)
 
-ph = Image.open('/home/user/print/serena-classico/fotos/anel-12.png').convert('RGB').crop((3, 0, 1083, 1448))
-TOP = H - ph.height
-blur = ph.resize((int(1080 * 1.4), int(1448 * 1.4)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(30)).crop((216, 0, 1296, 1920))
-bga = np.asarray(blur, np.float32) * 0.85 + IV * 0.15
-full = bga.copy(); full[TOP:] = np.asarray(ph, np.float32)
+# Foto do Drive 'Shimmer_Fundo_Story_Tres_Aneis' (941x1672): pixels nativos, sem ampliar.
+# Encostada à esquerda e embaixo (a mão continua para fora do quadro); a sobra à direita e no alto
+# é a própria parede/mesa desfocada.
+ph = Image.open(D + 'fotos/Shimmer_Fundo_Story_Tres_Aneis.png').convert('RGB')
+TOP, OX = H - ph.height, 0
+blur = ph.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
+bga = np.asarray(blur, np.float32).copy()
+a_ = np.asarray(ph, np.float32); h_, w_ = a_.shape[:2]
+# faixa da direita: continua a parede/mesa da última borda da foto (média por linha, suavizada), sem esticar o cartão
+edge = a_[:, w_ - 16:w_].mean(axis=1)                                  # (h_, 3)
+k = np.exp(-np.linspace(-3, 3, 61) ** 2); k /= k.sum()
+edge = np.stack([np.convolve(np.pad(edge[:, c], 30, mode='edge'), k, 'valid') for c in range(3)], 1)
+bga[TOP:, w_ - 40:] = edge[:, None, :]
+bga = np.asarray(Image.fromarray(bga.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), np.float32)
+full = bga.copy()
+ly = np.arange(h_, dtype=np.float32)[:, None, None]; lx = np.arange(w_, dtype=np.float32)[None, :, None]
+mm = np.clip(ly / 260, 0, 1) * np.clip((w_ - 1 - lx) / 90, 0, 1); mm = mm * mm * (3 - 2 * mm)
+full[TOP:, OX:OX + w_] = full[TOP:, OX:OX + w_] * (1 - mm) + a_ * mm
+base = full
 yy = np.arange(H, dtype=np.float32)[:, None, None]
-mm = np.clip((yy - TOP) / 240, 0, 1); mm = mm * mm * (3 - 2 * mm)
-base = bga * (1 - mm) + full * mm
-veil = np.clip(1 - (yy - 200) / 1050, 0, 1) ** 1.3 * 0.55
+veil = np.clip(1 - (yy - 200) / 1000, 0, 1) ** 1.3 * 0.35
 base = base * (1 - veil) + IV * veil
 SRC = Image.fromarray(base.astype(np.uint8))
 
