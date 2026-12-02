@@ -70,7 +70,7 @@ y = C(c3, solid_text('PARA O PEDIDO, PARA O NATAL,', caps_font(36, 600), INK, 5)
 y = C(c3, sh(gold_text('para sempre', script_font(170))), y + 2)
 print('feed fim: topo até', y)
 y = C(c3, solid_text('10x de R$ 299,90 sem juros', sans(46, 600), PRICE_COLOR), 1060)   # R$ 2.999 / 10
-y = C(c3, solid_text('ou 5% de desconto no PIX', sans(34, 500), PARCEL_COLOR), y + 14)
+y = C(c3, solid_text('ou 10% de desconto no PIX', sans(34, 500), PARCEL_COLOR), y + 14)
 y = C(c3, solid_text('GARANTIA VITALÍCIA', caps_font(28, 600), BR, 5), y + 26)
 y = C(c3, solid_text('CHAME NO DIRECT · LINK NA BIO', caps_font(32, 700), BR, 4), y + 26)
 print('feed fim: até', y)
