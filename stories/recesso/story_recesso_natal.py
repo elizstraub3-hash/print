@@ -44,6 +44,13 @@ LAY = []
 a = L(); a.alpha_composite(LOGO, ((W - LOGO.width) // 2, 380)); LAY.append((a, 0.2))
 y = 380 + LOGO.height + 90
 b = L(); y = C(b, glow(gold_text('Boas Festas', script_font(190))), y); LAY.append((b, 0.8))
+# máscara só das letras de 'Boas Festas' (sem o halo) para a faixa de luz
+_bf = L(); C(_bf, gold_text('Boas Festas', script_font(190)), y - ink_size(gold_text('Boas Festas', script_font(190)))[1])
+BF_A = np.asarray(_bf, np.float32)[..., 3] / 255.0
+_ys, _xs = np.nonzero(BF_A > 0.05); BF_Y0, BF_Y1, BF_X0, BF_X1 = _ys.min(), _ys.max() + 1, _xs.min(), _xs.max() + 1
+BF_A = BF_A[BF_Y0:BF_Y1, BF_X0:BF_X1][..., None]
+_gy = np.arange(BF_Y1 - BF_Y0, dtype=np.float32)[:, None, None]; _gx = np.arange(BF_X1 - BF_X0, dtype=np.float32)[None, :, None]
+SWEEP_T0, SWEEP_PER, SWEEP_DUR = 1.9, 3.2, 1.3     # 1ª passada depois que o título entra; repete a cada 3,2 s
 c = L(); y = Cem(c, solid_text('OBRIGADA POR FAZER PARTE DO NOSSO ANO', caps_font(30, 600), SOFT, 4), y + 40, '🎄', 44); LAY.append((c, 1.6))
 y += 120
 d = L(); y = C(d, solid_text('NOSSO HORÁRIO DE FIM DE ANO', caps_font(34, 700), GOLDC, 6), y); y += 56
@@ -70,11 +77,20 @@ def frame(t):
         if kk <= 0: continue
         lay = np.roll(arr, int(round((1 - kk) * 20)), axis=0); al = lay[..., 3:4] / 255 * kk
         f_ = f_ * (1 - al) + lay[..., :3] * al
+    if t >= SWEEP_T0:                                     # faixa de luz diagonal correndo pelas letras
+        ph = ((t - SWEEP_T0) % SWEEP_PER) / SWEEP_DUR
+        if ph <= 1:
+            wdt = BF_X1 - BF_X0; pos = -220 + ph * (wdt + 440)
+            band = np.exp(-((_gx - pos + 0.45 * _gy) / 55.0) ** 2) * BF_A * 0.85
+            reg = f_[BF_Y0:BF_Y1, BF_X0:BF_X1]
+            f_[BF_Y0:BF_Y1, BF_X0:BF_X1] = reg * (1 - band) + np.array([255, 247, 222], np.float32) * band
     return np.clip(f_, 0, 255).astype(np.uint8)
 
 
 Image.fromarray(frame(DUR - 0.1)).save(D + 'story-boas-festas-horario.jpg', quality=100, subsampling=0)
-if '--prev' in sys.argv: sys.exit()
+if '--prev' in sys.argv:
+    for tt in (2.3, 2.6, 2.9): Image.fromarray(frame(tt)).crop((0, 450, 1080, 800)).save(f'/tmp/claude-0/-home-user/081c4020-c9a3-5394-8b04-d630e012eb6b/scratchpad/sw_{tt}.jpg', quality=85)
+    sys.exit()
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14',
                         '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', D + 'story-boas-festas-horario.mp4'], stdin=subprocess.PIPE)
