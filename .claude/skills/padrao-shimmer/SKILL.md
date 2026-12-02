@@ -13,7 +13,7 @@ Regras completas e histórico: `IDENTIDADE-SHIMMER.md` na raiz do repositório. 
 - Ouro 18k. **Garantia vitalícia em todas as peças** (inclusive revestidas).
 - 10x sem juros · 10% off no PIX / à vista. Conferir contas: PIX = valor − 10%; parcela = valor ÷ 10.
 - Loja: Al. Dr. Muricy, 650 · 8º andar · Centro · Curitiba. Atendimento com hora marcada. CTA padrão: "AGENDE SUA VISITA · LINK NA BIO".
-- **Mais de 10 anos de experiência** (Eliz, 02/12/2026). Pode usar em bio, anúncios e institucionais.
+- **Mais de 20 anos de experiência** (Eliz, 02/12/2026; corrigido de 10 para 20). Pode usar em bio, anúncios e institucionais.
 - Preço, prazo, pedra, material de uma peça: só se a Eliz informou. Se faltar, perguntar.
 
 ## Regras que nunca mudam
