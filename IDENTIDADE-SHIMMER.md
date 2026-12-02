@@ -61,3 +61,5 @@ Implementado em `shimmer_style.py`.
 ## Regra: texto dourado (definida pela Eliz em 19/11/2026)
 - Todo título em script (Parisienne) usa SEMPRE o dourado texturizado da marca (`gold_text`: textura de ouro recortada dentro da letra, com reflexo claro e escuro). Nunca trocar por dourado chapado ou marrom sólido.
 - Em fundo muito claro (cetim branco, parede), manter o `gold_text` e acrescentar só uma sombra suave por baixo para dar leitura.
+
+- **Sem risquinho dourado divisório** entre blocos de texto (Eliz, 02/12/2026): separar só com espaço.

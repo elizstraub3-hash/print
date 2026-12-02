@@ -55,12 +55,12 @@ def build(W, H, top, s, logo_w, scr, gap, cta_y=None):
     y = top + lg.height + int(50 * s); groups.append(cur)
     cur = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     y = C(cur, solid_text('RECESSO DE', caps_font(int(46 * s), 600), INK, 10), y)
-    y = C(cur, sh(gold_text('fim de ano', script_font(scr))), y + 4); groups.append(cur)
+    y = C(cur, sh(gold_text('Fim de ano', script_font(scr))), y + 4); groups.append(cur)
     y += int(gap * 1.3)
     cur = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for b in blocks(W, s):
         if b[0] == 'rule':
-            groups.append(cur); cur = Image.new('RGBA', (W, H), (0, 0, 0, 0)); y += gap; rule(cur, y); y += gap; continue
+            groups.append(cur); cur = Image.new('RGBA', (W, H), (0, 0, 0, 0)); y += int(gap * 1.6); continue   # sem risco dourado (pedido da Eliz)
         if b[0] == 'cap': y = C(cur, solid_text(b[1], b[2], b[3], b[4]), y) + int(16 * s)
         else: y = C(cur, solid_text(b[1], b[2], b[3]), y) + int(12 * s)
     groups.append(cur)
