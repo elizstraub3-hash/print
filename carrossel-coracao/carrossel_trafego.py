@@ -50,7 +50,7 @@ def logo(im, y=64): im.alpha_composite(LOGO, ((W - LOGO.width) // 2, y)); return
 c1 = base('capa', 40); veil(c1, top_end=620, bot_start=1110)
 y = logo(c1) + 56
 y = C(c1, solid_text('ERA O QUE FALTAVA', caps_font(42, 600), INK, 8), y)
-y = C(c1, sh(gold_text('no dedo dela', script_font(172))), y + 2)
+y = C(c1, sh(gold_text('No dedo dela', script_font(172))), y + 2)
 print('capa: texto até', y)
 C(c1, solid_text('ANEL CORAÇÃO · OURO 18K', caps_font(32, 600), INK, 6), 1258)
 save_hq(c1, D + 'trafego/card1-capa.jpg')
@@ -58,7 +58,7 @@ save_hq(c1, D + 'trafego/card1-capa.jpg')
 # ---------- card 2: detalhes ----------
 c2 = base('detalhe', 50); veil(c2, top_end=560, bot_start=880, bot_a=0.9)
 y = C(c2, solid_text('CADA DETALHE', caps_font(42, 600), INK, 8), 90)
-y = C(c2, sh(gold_text('pensado pra ela', script_font(160))), y + 2)
+y = C(c2, sh(gold_text('Pensado pra ela', script_font(160))), y + 2)
 print('detalhe: texto até', y)
 y = 1040
 for txt in ['PEDRA CENTRAL MOISSANITE CORAÇÃO', '20 PEDRAS DE 1,25 MM NAS LATERAIS', 'OURO 18K · APROX. 2,7 G', 'GARANTIA VITALÍCIA']:
@@ -76,7 +76,7 @@ ys = y + ink_size(an)[1] + 2                                   # 'Coração' fic
 C(c3, an, ys + int(ink_size(co)[1] * 0.30) - ink_size(an)[1] - 10)   # 'ANEL' desce, encostando no alto do 'oração'
 y = C(c3, co, ys)
 print('oferta: topo até', y)
-y = price_block(c3, W / 2, 1000, 'R$ 2.699,10', 'ou 10x de R$ 299,90 sem juros', size=74, anchor='center')
+y = price_block(c3, W / 2, 1000, '10x de R$ 299,90', 'sem juros · ou R$ 2.699,10 no PIX (10% off)', size=74, anchor='center', label='EM ATÉ')
 y = C(c3, solid_text('OURO 18K · GARANTIA VITALÍCIA', caps_font(28, 600), BR, 4), y + 18)
 y = pill(c3, 'CHAME NO WHATSAPP', y + 22)
 print('oferta: até', y)

@@ -53,7 +53,7 @@ Y0 = 170 + LOGO.height + 80
 # cena 1
 S1 = []
 a = L(); y = C(a, solid_text('ERA O QUE FALTAVA', caps_font(48, 600), INK, 8), Y0)
-y = C(a, sh(gold_text('no dedo dela', script_font(190))), y + 4); S1.append((a, 0.3))
+y = C(a, sh(gold_text('No dedo dela', script_font(190))), y + 4); S1.append((a, 0.3))
 b = L(); y = C(b, solid_text('ANEL CORAÇÃO · OURO 18K', caps_font(36, 600), BR, 6), y + 60); S1.append((b, 1.3))
 print('cena 1 até', y)
 # cena 2
@@ -68,7 +68,7 @@ for txt in ['PEDRA CENTRAL MOISSANITE CORAÇÃO', '20 PEDRAS DE 1,25 MM NAS LATE
 S2.append((b, 6.1)); print('cena 2 até', y)
 # cena 3
 S3 = []
-a = L(); y = price_block(a, W / 2, Y0 + 10, 'R$ 2.699,10', 'ou 10x de R$ 299,90 sem juros', size=96, anchor='center'); S3.append((a, 10.3))
+a = L(); y = price_block(a, W / 2, Y0 + 10, '10x de R$ 299,90', 'sem juros · ou R$ 2.699,10 no PIX (10% off)', size=96, anchor='center', label='EM ATÉ'); S3.append((a, 10.3))
 b = L(); y = C(b, solid_text('OURO 18K · GARANTIA VITALÍCIA', caps_font(32, 600), BR, 5), y + 34); S3.append((b, 11.0))
 c = L(); y = pill(c, 'CHAME NO WHATSAPP', y + 44); S3.append((c, 11.7))
 print('cena 3 até', y)
