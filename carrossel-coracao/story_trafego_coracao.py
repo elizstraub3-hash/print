@@ -58,8 +58,10 @@ b = L(); y = C(b, solid_text('ANEL CORAÇÃO · OURO 18K', caps_font(36, 600), B
 print('cena 1 até', y)
 # cena 2
 S2 = []
-a = L(); y = C(a, solid_text('ANEL', caps_font(48, 600), INK, 10), Y0)
-y = C(a, sh(gold_text('Coração', script_font(200))), y + 4); S2.append((a, 5.3))
+a = L(); an = solid_text('ANEL', caps_font(48, 600), INK, 10); co = sh(gold_text('Coração', script_font(200)))
+ys = Y0 + ink_size(an)[1] + 4
+C(a, an, ys + int(ink_size(co)[1] * 0.30) - ink_size(an)[1] - 12)
+y = C(a, co, ys); S2.append((a, 5.3))
 b = L(); y += 40
 for txt in ['PEDRA CENTRAL MOISSANITE CORAÇÃO', '20 PEDRAS DE 1,25 MM NAS LATERAIS', 'OURO 18K · APROX. 2,7 G', 'GARANTIA VITALÍCIA']:
     y = C(b, solid_text(txt, caps_font(34, 600), INK, 4), y) + 24
