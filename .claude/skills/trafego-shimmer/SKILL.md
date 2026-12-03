@@ -19,8 +19,9 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
 ## IDs (Meta Graph API via curl, token injetado pelo proxy)
 - Base: `https://graph.facebook.com/v21.0`
 - Conta de anúncios: `act_1848060422535038` (pré-paga, BRL, fuso America/Noronha)
-- Campanha: `120253171231100563` (WhatsApp, objetivo conversas)
-- Conjuntos (03/12/2026): A Público novo · Serena · **Brasil** `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12) · E Serena · Curitiba `120253291633600563` (R$ 6/dia, criado 03/12)
+- Campanha BF (Curitiba + remarketing): `120253171231100563` (WhatsApp, objetivo conversas)
+- Campanha Brasil: `120253291680850563` "Shimmer · Brasil · WhatsApp (Dez/26)" — conjuntos BR · Serena `120253291681400563`, BR · Anel Coração · Pedido `120253291682600563`, BR · Institucional · Só Stories `120253291684350563` (R$ 6/dia cada, Brasil inteiro, 25–50)
+- Conjuntos (03/12/2026): A Público novo · Serena (Curitiba) `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12) · E Serena · Curitiba `120253291633600563` (PAUSADO, duplicado do A)
 - Página `232048553323097` · Instagram `17841460199986069`
 - Conversa = `action_type` `onsite_conversion.messaging_conversation_started_7d`
 - Mínimo do Meta por conjunto: **R$ 5,62/dia** (use R$ 6).
@@ -74,3 +75,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 03/12: Júnior confirmou que **todas as vendas desde 26/11 vieram do tráfego**: 6 vendas, R$ 11.728,10, com R$ 292,46 usados → retorno ~40x.
 - 03/12 (noite): a pedido da Eliz, conjunto A da Serena passou de Curitiba +25 km para **Brasil inteiro** (25–50 anos, R$ 12/dia). A Shimmer vende e envia para todo o Brasil.
 - 03/12 (noite): criado conjunto E · Serena · Curitiba (+25 km, 25–50, R$ 6/dia) para manter Curitiba enquanto o A roda no Brasil.
+- 03/12 (noite, decisão final da Eliz): campanha BF fica como estava (A voltou para Curitiba; E pausado). Criada campanha separada **Shimmer · Brasil · WhatsApp** com os mesmos anúncios (Serena, Coração Story+Reels, Equipe só Stories) para o Brasil inteiro. Nos relatórios, puxar as DUAS campanhas (ou level=ad na conta act_1848060422535038).
