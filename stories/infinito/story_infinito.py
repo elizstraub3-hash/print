@@ -48,23 +48,33 @@ def shd(lay_bb, blur=6, alpha=0.25):
 S1 = []
 x = L(); y = C(x, solid_text('PRA UM AMOR', caps_font(50, 600), INK, 10), Y0)
 y = C(x, shd(gold_text('Sem fim', script_font(200))), y + 2); S1.append((x, 0.3))
-x = L(); C(x, solid_text('ANEL SOLITÁRIO INFINITO · OURO 18K', caps_font(32, 600), BR, 5), y + 26); S1.append((x, 1.2))
+x = L(); C(x, solid_text('ANEL SOLITÁRIO INFINITO', caps_font(32, 600), BR, 5), y + 26); S1.append((x, 1.2))
 print('cena 1 até', y)
 # cena 2 — ficha
 S2 = []
 x = L(); an = solid_text('ANEL', caps_font(46, 600), INK, 10); y = C(x, an, Y0)
 y = C(x, shd(gold_text('Infinito', script_font(180))), y + 2); S2.append((x, 5.3))
 x = L(); y += 26
-for t in ['PEDRA CENTRAL 4 MM · MOISSANITE', 'SÍMBOLO DO INFINITO NA HASTE', 'OURO 18K · GARANTIA VITALÍCIA']:
+for t in ['PEDRA CENTRAL 4 MM · MOISSANITE', 'SÍMBOLO DO INFINITO NA HASTE']:
     y = C(x, solid_text(t, caps_font(31, 600), INK, 4), y) + 18
 S2.append((x, 6.0)); print('cena 2 até', y)
 # cena 3 — preço + chamada
 S3 = []
 x = L(); y = price_block(x, W / 2, Y0 + 10, '10x de R$ 120,00', 'sem juros · ou R$ 999,00 no PIX', size=96, anchor='center', label='EM ATÉ'); S3.append((x, 10.3))
-x = L(); y = C(x, solid_text('VAI PEDIR ELA EM CASAMENTO?', caps_font(34, 700), BR, 5), y + 56); S3.append((x, 11.0))
+x = L(); y = C(x, solid_text('VAI PEDIR ELA EM CASAMENTO?', caps_font(34, 700), BR, 5), y + 40)
+y = C(x, solid_text('CLIQUE NO BOTÃO ABAIXO E CHAME NO WHATSAPP', caps_font(25, 700), INK, 4), y + 16); S3.append((x, 11.0))
 print('cena 3 até', y)
 # rodapé fixo (acima da área do botão do anúncio)
-FOOT = L(); C(FOOT, solid_text('CLIQUE NO BOTÃO ABAIXO E CHAME NO WHATSAPP', caps_font(27, 700), BR, 4), PY + PH.height + 40)
+# selo fixo na borda de cima da foto (longe do anel) + chamada fixa embaixo da foto
+FOOT = L()
+st = solid_text('OURO 18K · GARANTIA VITALÍCIA', caps_font(30, 700), (255, 251, 240), 5); tw, th = ink_size(st)
+box = [W / 2 - tw / 2 - 46, PY - th / 2 - 24, W / 2 + tw / 2 + 46, PY + th / 2 + 24]
+m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).rounded_rectangle(box, radius=(box[3] - box[1]) / 2, fill=255)
+FOOT.alpha_composite(gold_fill(m)); m2 = Image.new('L', (W, H), 0); ImageDraw.Draw(m2).rounded_rectangle(box, radius=(box[3] - box[1]) / 2, fill=255)
+dk = Image.new('RGBA', (W, H), (92, 66, 26, 0)); dk.putalpha(m2.point(lambda v: int(v * 0.55))); FOOT.alpha_composite(dk)
+paste(FOOT, st, W / 2, PY - th / 2, anchor='center')
+yf = C(FOOT, solid_text('O PEDIDO DE CASAMENTO', caps_font(34, 600), INK, 8), PY + PH.height + 34)
+C(FOOT, shd(gold_text('que cabe no seu bolso', script_font(108))), yf)
 
 SCN = [([(np.asarray(l, np.float32), t) for l, t in s], tout) for s, tout in ((S1, CUTS[0] - 0.4), (S2, CUTS[1] - 0.4), (S3, 99))]
 FA = np.asarray(FOOT, np.float32)
