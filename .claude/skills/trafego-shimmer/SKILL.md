@@ -12,6 +12,7 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
 2. **Nunca alterar anúncios, verbas ou públicos sem o ok explícito da Eliz.** Mostrar a proposta antes. Exceção: ela autorizou uma mudança e pediu "veja o que dá" dentro do orçamento → pode redistribuir sem aumentar o total.
 3. **Nunca inventar número.** Se faltar valor/produto/forma de pagamento: lançar "A confirmar" e dizer o que perguntar ao Júnior.
 4. **Desconto padrão: 10% no PIX** (nunca 5%). Parcela = valor ÷ 10, sem juros.
+   Exceção definida pela Eliz (03/12): **Anel Solitário Infinito SH-1057 = R$ 999 no PIX ou 10x de R$ 120** (não aplicar a regra dos 10%).
 5. **Venda só conta no retorno com "Sim" em "Veio do anúncio?"** e só depois de confirmada pela Eliz/Júnior. Vendas antes de 26/11/2026 = "Não (antes da campanha)".
 6. Mensagens para o Júnior: **sem emojis, curtas, só o básico** (quanto investiu, quanto voltou, o que confirmar).
 7. Não postar no Instagram sem pedido. Não usar "Van Cleef". WhatsApp: (41) 99944-1433.

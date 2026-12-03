@@ -1,4 +1,4 @@
-"""Story motion PROPOSTA — Anel Solitário Infinito SH-1057 (R$ 999 · 10x R$ 99,90 · PIX R$ 899,10).
+"""Story motion PROPOSTA — Anel Solitário Infinito SH-1057 (PIX R$ 999 · 10x R$ 120 — preço passado pela Eliz em 03/12).
 Foto do site 675x900 usada em tamanho NATIVO (sem ampliar), recortada e emoldurada sobre o pattern da logo.
 3 cenas no topo: abertura 'Pra um amor sem fim' · ficha · preço. Rodapé livre p/ botão do anúncio. Sem risco dourado."""
 import sys, subprocess
@@ -60,7 +60,7 @@ for t in ['PEDRA CENTRAL 4 MM · MOISSANITE', 'SÍMBOLO DO INFINITO NA HASTE', '
 S2.append((x, 6.0)); print('cena 2 até', y)
 # cena 3 — preço + chamada
 S3 = []
-x = L(); y = price_block(x, W / 2, Y0 + 10, '10x de R$ 99,90', 'sem juros · ou R$ 899,10 no PIX (10% off)', size=96, anchor='center', label='EM ATÉ'); S3.append((x, 10.3))
+x = L(); y = price_block(x, W / 2, Y0 + 10, '10x de R$ 120,00', 'sem juros · ou R$ 999,00 no PIX', size=96, anchor='center', label='EM ATÉ'); S3.append((x, 10.3))
 x = L(); y = C(x, solid_text('VAI PEDIR ELA EM CASAMENTO?', caps_font(34, 700), BR, 5), y + 56); S3.append((x, 11.0))
 print('cena 3 até', y)
 # rodapé fixo (acima da área do botão do anúncio)
