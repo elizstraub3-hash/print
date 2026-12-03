@@ -20,7 +20,7 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
 - Base: `https://graph.facebook.com/v21.0`
 - Conta de anúncios: `act_1848060422535038` (pré-paga, BRL, fuso America/Noronha)
 - Campanha: `120253171231100563` (WhatsApp, objetivo conversas)
-- Conjuntos (03/12/2026): A Público novo · Serena `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12)
+- Conjuntos (03/12/2026): A Público novo · Serena · **Brasil** `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12)
 - Página `232048553323097` · Instagram `17841460199986069`
 - Conversa = `action_type` `onsite_conversion.messaging_conversation_started_7d`
 - Mínimo do Meta por conjunto: **R$ 5,62/dia** (use R$ 6).
@@ -72,3 +72,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 01/12: Clássico pausado (R$ 6–10/conversa); verba para Serena; Equipe passou para conjunto só Stories.
 - 03/12: Coração com a chamada "Vai pedir ela em casamento? Clique no botão abaixo" (Story + Reels, R$ 12/dia até 07/12); Serena público novo de R$ 18 → R$ 12.
 - 03/12: Júnior confirmou que **todas as vendas desde 26/11 vieram do tráfego**: 6 vendas, R$ 11.728,10, com R$ 292,46 usados → retorno ~40x.
+- 03/12 (noite): a pedido da Eliz, conjunto A da Serena passou de Curitiba +25 km para **Brasil inteiro** (25–50 anos, R$ 12/dia). A Shimmer vende e envia para todo o Brasil.
