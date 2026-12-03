@@ -21,8 +21,9 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
 - Base: `https://graph.facebook.com/v21.0`
 - Conta de anúncios: `act_1848060422535038` (pré-paga, BRL, fuso America/Noronha)
 - Campanha BF (Curitiba + remarketing): `120253171231100563` (WhatsApp, objetivo conversas)
-- Campanha Brasil: `120253291680850563` "Shimmer · Brasil · WhatsApp (Dez/26)" — conjuntos BR · Serena `120253291681400563`, BR · Anel Coração · Pedido `120253291682600563`, BR · Institucional · Só Stories `120253291684350563` (R$ 6/dia cada, Brasil inteiro, 25–50)
-- Conjuntos (03/12/2026): A Público novo · Serena (Curitiba) `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12) · E Serena · Curitiba `120253291633600563` (PAUSADO, duplicado do A)
+- Campanha Brasil: `120253291680850563` "Shimmer · Brasil · WhatsApp (Dez/26)" — conjuntos BR · Serena `120253291681400563`, BR · Anel Coração · Pedido `120253291682600563`, BR · Institucional · Só Stories `120253291684350563` (R$ 6/dia cada, Brasil inteiro, 25–50) · BR · Anel Infinito · Pedido `120253291856570563` (ad `120253291857030563`)
+- Conjuntos (03/12/2026): A Público novo · Serena (Curitiba) `120253171236570563` · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` · D Anel Coração · Pedido `120253271044800563` (até 07/12) · E Serena · Curitiba `120253291633600563` (PAUSADO, duplicado do A) · F Anel Infinito · Pedido `120253291856340563` (Curitiba, R$ 6, IG story+reels; ad `120253291856990563`)
+- Criativo Infinito `40363955599886758` (vídeo `1178557271309814`, stories/infinito/)
 - Página `232048553323097` · Instagram `17841460199986069`
 - Conversa = `action_type` `onsite_conversion.messaging_conversation_started_7d`
 - Mínimo do Meta por conjunto: **R$ 5,62/dia** (use R$ 6).
@@ -77,3 +78,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 03/12 (noite): a pedido da Eliz, conjunto A da Serena passou de Curitiba +25 km para **Brasil inteiro** (25–50 anos, R$ 12/dia). A Shimmer vende e envia para todo o Brasil.
 - 03/12 (noite): criado conjunto E · Serena · Curitiba (+25 km, 25–50, R$ 6/dia) para manter Curitiba enquanto o A roda no Brasil.
 - 03/12 (noite, decisão final da Eliz): campanha BF fica como estava (A voltou para Curitiba; E pausado). Criada campanha separada **Shimmer · Brasil · WhatsApp** com os mesmos anúncios (Serena, Coração Story+Reels, Equipe só Stories) para o Brasil inteiro. Nos relatórios, puxar as DUAS campanhas (ou level=ad na conta act_1848060422535038).
+- 03/12 (noite): Eliz aprovou o Story do **Anel Solitário Infinito** (PIX R$ 999 / 10x R$ 120, selo ouro 18k + garantia vitalícia, chamada "o pedido de casamento que cabe no seu bolso"). Conjuntos F (Curitiba) e BR · Anel Infinito, R$ 6/dia cada. Gasto total passou a ~R$ 66/dia.
