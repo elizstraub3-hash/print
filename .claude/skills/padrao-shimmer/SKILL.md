@@ -26,6 +26,7 @@ Regras completas e histórico: `IDENTIDADE-SHIMMER.md` na raiz do repositório. 
 7. **Degradê sempre suave e claro** (marfim ~ (250,247,241)), só no terço onde vai o texto, mostrando o máximo da joia.
 8. **Nunca publicar no Instagram sem pedido explícito da Eliz.** Mostrar prévia antes.
 9. **Nunca usar o risquinho / linha dourada divisória** entre blocos de texto (pedido da Eliz, 02/12/2026). Separar blocos só com espaço.
+10. **Em peça de ANÚNCIO (Story/Reels com botão do WhatsApp), todo texto fica ACIMA do botão** (pedido da Eliz, 04/12/2026, após o "Clique no botão abaixo" do Coração sumir atrás do botão). Em 1080x1920: no Reels, nada abaixo de y≈1250 (os 35% de baixo são cobertos por botão, legenda e perfil); no Story, nada abaixo de y≈1500 e nada acima de y≈200. A joia pode ocupar a parte de baixo; o texto não.
 
 ## Tipografia
 - **Caixa alta:** Cinzel (`caps_font`). Nunca uma sans que pareça Arial em título ou frase de apoio.
