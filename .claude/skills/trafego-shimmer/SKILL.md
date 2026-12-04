@@ -21,9 +21,15 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
 ## IDs (Meta Graph API via curl, token injetado pelo proxy)
 - Base: `https://graph.facebook.com/v21.0`
 - Conta de anúncios: `act_1848060422535038` (pré-paga, BRL, fuso America/Noronha)
-- Campanha BF (Curitiba + remarketing): `120253171231100563` (WhatsApp, objetivo conversas)
-- Campanha Brasil: `120253291680850563` "Shimmer · Brasil · WhatsApp (Dez/26)" — conjuntos BR · Serena `120253291681400563`, BR · Anel Coração · Pedido `120253291682600563`, BR · Institucional · Só Stories `120253291684350563` (R$ 6/dia cada, Brasil inteiro, 25–50) · BR · Anel Infinito · Pedido `120253291856570563` (ad `120253291857030563`)
-- Conjuntos (03/12/2026): A Público novo · Serena (Curitiba) `120253171236570563` (PAUSADO 04/12, R$ 5–14/conversa) · B Remarketing · Serena `120253171246310563` · C Institucional só Stories `120253238461590563` (PAUSADO 04/12) · D Anel Coração · Pedido `120253271044800563` (até 07/12) · E Serena · Curitiba `120253291633600563` (PAUSADO, duplicado do A) · F Anel Infinito · Pedido `120253291856340563` (Curitiba, R$ 6, IG story+reels; ad `120253291856990563`)
+- **Nomes renomeados em 04/12 a pedido da Eliz** (CWB = Curitiba, BR = Brasil inteiro; nomes de anúncio = "LOCAL · formato · peça"). Manter esse padrão em tudo que for criado.
+- Campanha Curitiba `120253171231100563` "SHIMMER · CURITIBA · WhatsApp" (antiga "BF Shimmer"; objetivo conversas). Conjuntos:
+  - `120253171236570563` CWB · Serena · Público novo (pausado) — antigo A
+  - `120253171246310563` CWB · Serena · Quem já segue/interagiu — antigo B (remarketing; ad `120253171872830563`)
+  - `120253238461590563` CWB · Vídeo Equipe · Stories (pausado) — antigo C
+  - `120253271044800563` CWB · Anel Coração · até 07/12 — antigo D (Story `120253276661420563`, Reels `120253276668260563`)
+  - `120253291633600563` CWB · Serena · duplicado (pausado) — antigo E
+  - `120253291856340563` CWB · Anel Infinito — antigo F (ad `120253291856990563`)
+- Campanha Brasil `120253291680850563` "SHIMMER · BRASIL INTEIRO · WhatsApp" (R$ 6/dia cada, 25–50): BR · Serena `120253291681400563` · BR · Anel Coração `120253291682600563` · BR · Vídeo Equipe · Stories `120253291684350563` · BR · Anel Infinito `120253291856570563` (ad `120253291857030563`)
 - Criativo Infinito `40363955599886758` (vídeo `1178557271309814`, stories/infinito/)
 - Página `232048553323097` · Instagram `17841460199986069`
 - Conversa = `action_type` `onsite_conversion.messaging_conversation_started_7d`
@@ -82,3 +88,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 03/12 (noite): Eliz aprovou o Story do **Anel Solitário Infinito** (PIX R$ 999 / 10x R$ 120, selo ouro 18k + garantia vitalícia, chamada "o pedido de casamento que cabe no seu bolso"). Conjuntos F (Curitiba) e BR · Anel Infinito, R$ 6/dia cada. Gasto total passou a ~R$ 66/dia.
 - 04/12: a pedido da Eliz, pausado o conjunto A · Público novo · Serena (Curitiba), o pior anúncio (R$ 14,70/conversa em 03/12). Total ativo: R$ 54/dia.
 - 04/12: a pedido da Eliz, pausado também C · Institucional (Equipe) Curitiba (R$ 5,30 sem conversa em 03/12). Total ativo: R$ 48/dia.
+- 04/12: a pedido da Eliz, campanhas, conjuntos e anúncios renomeados (CWB/BR · formato · peça). Renomear não reinicia aprendizado.
