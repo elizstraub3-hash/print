@@ -15,6 +15,7 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
    Exceção definida pela Eliz (03/12): **Anel Solitário Infinito SH-1057 = R$ 999 no PIX ou 10x de R$ 120** (não aplicar a regra dos 10%).
 5. **Venda só conta no retorno com "Sim" em "Veio do anúncio?"** e só depois de confirmada pela Eliz/Júnior. Vendas antes de 26/11/2026 = "Não (antes da campanha)".
 6. Mensagens para o Júnior: **sem emojis, curtas, só o básico** (quanto investiu, quanto voltou, o que confirmar).
+8. **Anúncios para o WhatsApp (41) 99528-2807 (outra empresa, criados pela Eliz na mesma conta, ex.: impulsionamento "Promovendo …554195282807", Colombo) NÃO entram na planilha nem nos relatórios da Shimmer.** Ignorar campanhas com esse número no nome/link (pedido da Eliz, 04/12/2026).
 7. Não postar no Instagram sem pedido. Não usar "Van Cleef". WhatsApp: (41) 99944-1433.
 
 ## IDs (Meta Graph API via curl, token injetado pelo proxy)
