@@ -90,3 +90,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 04/12: a pedido da Eliz, pausado também C · Institucional (Equipe) Curitiba (R$ 5,30 sem conversa em 03/12). Total ativo: R$ 48/dia.
 - 04/12: a pedido da Eliz, campanhas, conjuntos e anúncios renomeados (CWB/BR · formato · peça). Renomear não reinicia aprendizado.
 - 04/12: campanhas da Print House (99528-2807) renomeadas "PRINT HOUSE · …" na mesma conta; Eliz mandou manter ativas. No relatório, o saldo cai também por elas (R$ 24/dia) — descontar ao prever duração do saldo.
+- 05/12: recarga R$ 350 PIX (Júnior, 04/12 22h43). A pedido da Eliz, pausados BR · Vídeo Equipe · Stories (R$ 8,14 sem conversa) e BR · Anel Infinito (R$ 7,73 sem conversa). Brasil fica com Serena + Anel Coração.
