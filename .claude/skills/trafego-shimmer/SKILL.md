@@ -29,7 +29,9 @@ Quem pede: Eliz (gestora). Quem vende/atende: Júnior (manda áudios no WhatsApp
   - `120253271044800563` CWB · Anel Coração · até 07/12 — antigo D (Story `120253276661420563`, Reels `120253276668260563`)
   - `120253291633600563` CWB · Serena · duplicado (pausado) — antigo E
   - `120253291856340563` CWB · Anel Infinito — antigo F (ad `120253291856990563`)
-- Campanha Brasil `120253291680850563` "SHIMMER · BRASIL INTEIRO · WhatsApp" (R$ 6/dia cada, 25–50): BR · Serena `120253291681400563` · BR · Anel Coração `120253291682600563` · BR · Vídeo Equipe · Stories `120253291684350563` · BR · Anel Infinito `120253291856570563` (ad `120253291857030563`)
+- Campanha Minas `120253344263400563` "SHIMMER · MINAS GERAIS · WhatsApp" (06/12): conjunto MG · Serena + Clássico `120253344266130563` (R$ 6/dia, MG region 449, 25–50, IG story+reels; ads Serena `120253344268590563`, Clássico `120253344271120563`). MG já trouxe 2 clientes diferentes.
+- Conjunto CWB · Anel Coração · Natal `120253344283310563` (08/12→24/12, R$ 6/dia; Story `120253344283880563`, Reels `120253344284870563`; vídeos em carrossel-coracao/anuncio/*-natal.mp4, chamada acima do botão)
+- Campanha Brasil `120253291680850563` (PAUSADA 05/12) "SHIMMER · BRASIL INTEIRO · WhatsApp" (R$ 6/dia cada, 25–50): BR · Serena `120253291681400563` · BR · Anel Coração `120253291682600563` · BR · Vídeo Equipe · Stories `120253291684350563` · BR · Anel Infinito `120253291856570563` (ad `120253291857030563`)
 - Criativo Infinito `40363955599886758` (vídeo `1178557271309814`, stories/infinito/)
 - Página `232048553323097` · Instagram `17841460199986069`
 - Conversa = `action_type` `onsite_conversion.messaging_conversation_started_7d`
@@ -92,3 +94,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 04/12: campanhas da Print House (99528-2807) renomeadas "PRINT HOUSE · …" na mesma conta; Eliz mandou manter ativas. No relatório, o saldo cai também por elas (R$ 24/dia) — descontar ao prever duração do saldo.
 - 05/12: recarga R$ 350 PIX (Júnior, 04/12 22h43). A pedido da Eliz, pausados BR · Vídeo Equipe · Stories (R$ 8,14 sem conversa) e BR · Anel Infinito (R$ 7,73 sem conversa). Brasil fica com Serena + Anel Coração.
 - 05/12: a pedido da Eliz, campanha SHIMMER · BRASIL INTEIRO pausada inteira (R$ 15,96/conversa em 04/12). Só Curitiba ativa (R$ 24/dia).
+- 06/12: a pedido da Eliz ("pode fazer as 3"): Serena · Quem já segue R$ 6 → R$ 8; criada campanha Minas Gerais (Serena + Clássico, R$ 6); Coração renovado com chamada de Natal (novo conjunto de 08/12 a 24/12, R$ 6), o antigo termina 07/12. Shimmer ≈ R$ 26/dia a partir de 08/12.
