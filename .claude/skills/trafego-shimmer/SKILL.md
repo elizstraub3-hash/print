@@ -95,3 +95,4 @@ Puxar ontem → preencher "Anúncios por dia" → recargas novas → saldo em A1
 - 05/12: recarga R$ 350 PIX (Júnior, 04/12 22h43). A pedido da Eliz, pausados BR · Vídeo Equipe · Stories (R$ 8,14 sem conversa) e BR · Anel Infinito (R$ 7,73 sem conversa). Brasil fica com Serena + Anel Coração.
 - 05/12: a pedido da Eliz, campanha SHIMMER · BRASIL INTEIRO pausada inteira (R$ 15,96/conversa em 04/12). Só Curitiba ativa (R$ 24/dia).
 - 06/12: a pedido da Eliz ("pode fazer as 3"): Serena · Quem já segue R$ 6 → R$ 8; criada campanha Minas Gerais (Serena + Clássico, R$ 6); Coração renovado com chamada de Natal (novo conjunto de 08/12 a 24/12, R$ 6), o antigo termina 07/12. Shimmer ≈ R$ 26/dia a partir de 08/12.
+- 07/12: a pedido da Eliz, pausados CWB · Anel Infinito (≈R$ 26 com 2 conversas) e PRINT HOUSE Impulsionamento 2 (acrílico). Print House fica só com o Impulsionamento 3 (05/12, `120253311282440563`). Saldo R$ 302,98 em 07/12.
