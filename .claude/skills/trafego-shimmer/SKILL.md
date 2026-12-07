@@ -54,7 +54,7 @@ Link: https://docs.google.com/spreadsheets/d/1uAESCyh3tWhITfVuALkY6HuDbj1x9YACac
 
 | Aba (sheetId) | Colunas | Regras |
 |---|---|---|
-| **Resumo** (2) | B5:B12 e B17, B19, B20 são **fórmulas** — nunca sobrescrever | Atualizar só A18 ("Saldo disponível em dd/mm/aaaa") e B18 (número). Bloco "RESUMO PARA O JÚNIOR" em A22:C28: reescrever com os números do dia quando houver novidade |
+| **Resumo** (2) | B5:B12 e B17, B19, B20 são **fórmulas** — nunca sobrescrever | Atualizar só A18 ("Saldo disponível em dd/mm/aaaa") e B18 (número). Bloco "RESUMO PARA O JÚNIOR" em A22:C28 é FÓRMULA desde 07/12 (total de TODAS as vendas, vendas do tráfego, vendas de hoje, investido, retorno, saldo) — não sobrescrever; a Eliz passa esse bloco ao Júnior todo dia |
 | **Recargas** (605619677) | Data · Valor (R$) · Forma · Quem fez · Observações | 1 linha por recarga; não duplicar. Até 03/12: só 26/11 R$ 450 PIX |
 | **Anúncios por dia** (1) | Data dd/mm/aaaa · Conjunto · Anúncio · Gasto · Alcance · Impressões · Conversas WhatsApp · Custo por conversa · Cliques | 1 linha por anúncio com gasto > 0 por dia. Dia em curso = "dd/mm/aaaa (parcial)" e substituir no dia seguinte. Custo vazio se 0 conversas. Ordem por data |
 | **Vendas** (0) | Data · Cliente · Veio do anúncio? · Qual anúncio · Comprou? · Produto · Valor (R$) · Pagamento · Atendido por · Observações | Valor sempre número. "Veio do anúncio?" ∈ {Sim, A confirmar, Não (antes da campanha)}. Dúvidas na coluna Observações |
