@@ -15,7 +15,7 @@ FOTOS = [IMG + f'{n}.jpg' for n in (57, 60, 58, 61, 59)]
 SRC = [Image.open(p).convert('RGB') for p in FOTOS]
 SEG, XF = 2.3, 0.5                     # tempo por foto, crossfade
 T_CARD = len(SRC) * SEG                # quadro final
-DUR = T_CARD + 3.8
+DUR = T_CARD + 4.5
 IV = np.array([250, 247, 241], np.float32)
 INK = (74, 59, 46)
 
@@ -29,18 +29,27 @@ def photo(i, t):
 
 # degradê marfim suave só no terço de cima (onde vai o texto)
 yy = np.arange(H, dtype=np.float32)[:, None, None]
-FADE = (np.clip(1 - (yy - 140) / 560, 0, 1) ** 1.25 * 0.90)
+FADE = (np.clip(1 - (yy - 260) / 620, 0, 1) ** 1.1 * 0.92)
 
 def layer(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
 HEAD = []
-a = layer(); paste(a, solid_text('O MAIS DESEJADO DA SHIMMER', caps_font(30, 600), (132, 101, 46), 3), W / 2, 250, anchor='center'); HEAD.append((a, 0.3, 16))
+a = layer(); paste(a, solid_text('O ANEL QUE ELA SONHA EM GANHAR', caps_font(32, 600), (132, 101, 46), 3), W / 2, 250, anchor='center'); HEAD.append((a, 0.3, 16))
 a = layer()
 caps = solid_text('SOLITÁRIO', caps_font(50, 500), INK, 2); scr = gold_text('Serena', script_font(200))
 cw, ch = ink_size(caps); sw, sh = ink_size(scr); left = W / 2 - sw / 2
-paste(a, caps, left + sw * 0.07, 318); paste(a, scr, left, 318 + ch + 6)
+paste(a, caps, W / 2, 318, anchor='center'); paste(a, scr, left, 318 + ch + 6)
 yb = 318 + ch + 6 + sh
 HEAD.append((a, 0.7, 22))
 print('header bottom', yb)
+# motivos do nome (texto aprovado do carrossel 'Por que Serena?'), em dois tempos
+WHY = []
+for lines, t0, t1 in ((['SERENA VEM DE SERENIDADE:', 'A CALMA DE UM AMOR SEGURO,', 'QUE NÃO PRECISA DE PRESSA.'], 2.6, 6.9),
+                      (['A PEDRA CENTRAL BRILHA TRANQUILA,', 'COM PEDRAS LATERAIS QUE', 'CONDUZEM A LUZ ATÉ ELA.'], 7.1, 11.5)):
+    a = layer(); y = yb + 34
+    for ln in lines:
+        lay = solid_text(ln, caps_font(29, 600), INK, 2); paste(a, lay, W / 2, y, anchor='center'); y += ink_size(lay)[1] + 14
+    WHY.append((np.asarray(a, np.float32), t0, t1))
+print('why bottom', y)
 
 # quadro final: pattern da logo + logo original + preço + CTA
 P = Image.open('/home/user/print/assets/pattern-logo.jpg').convert('RGB')
@@ -52,13 +61,15 @@ a.alpha_composite(logo, ((W - logo.width) // 2, 330)); CL.append((a, 0.2, 14))
 a = layer()
 caps = solid_text('SOLITÁRIO', caps_font(46, 500), INK, 2); scr = gold_text('Serena', script_font(170))
 cw, ch = ink_size(caps); sw, sh = ink_size(scr); left = W / 2 - sw / 2
-paste(a, caps, left + sw * 0.07, 560); paste(a, scr, left, 560 + ch + 6)
+paste(a, caps, W / 2, 560, anchor='center'); paste(a, scr, left, 560 + ch + 6)
 y = 560 + ch + 6 + sh + 34
 CL.append((a, 0.4, 18))
 a = layer(); lay = solid_text('OURO 18K  ·  GARANTIA VITALÍCIA', caps_font(28, 600), (132, 101, 46), 2); paste(a, lay, W / 2, y, anchor='center'); y += ink_size(lay)[1] + 70; CL.append((a, 0.6, 12))
 a = layer(); y = price_block(a, W / 2, y, 'R$ 1.799,10', 'ou 10x de R$ 199,90 sem juros', size=86, anchor='center'); CL.append((a, 0.8, 16))
-a = layer(); lay = solid_text('FALE COM A GENTE NO BOTÃO ABAIXO', caps_font(30, 600), INK, 2); paste(a, lay, W / 2, y + 90, anchor='center')
-print('card bottom', y + 90 + ink_size(lay)[1]); CL.append((a, 1.3, 12))
+a = layer(); y += 80
+for ln, col, sz in (('ALÉM DO SERENA, TEMOS OUTRAS OPÇÕES.', (132, 101, 46), 29), ('FALE COM A GENTE NO BOTÃO ABAIXO', INK, 31)):
+    lay = solid_text(ln, caps_font(sz, 600), col, 2); paste(a, lay, W / 2, y, anchor='center'); y += ink_size(lay)[1] + 22
+print('card bottom', y); CL.append((a, 1.3, 12))
 
 HEAD = [(np.asarray(l, np.float32), t, s) for l, t, s in HEAD]
 CL = [(np.asarray(l, np.float32), t, s) for l, t, s in CL]
@@ -81,6 +92,12 @@ def frame(t):
     f = f * (1 - FADE) + IV * FADE
     hide = 1 - min(max((t - T_CARD) / 0.6, 0), 1)
     f = comp(f, HEAD, t, hide)
+    for arr, t0, t1 in WHY:
+        k = ease((t - t0) / 0.6) * (1 - min(max((t - t1) / 0.4, 0), 1))
+        if k <= 0: continue
+        lay = np.roll(arr, int(round((1 - ease((t - t0) / 0.6)) * 14)), axis=0)
+        al = lay[..., 3:4] / 255 * k
+        f = f * (1 - al) + lay[..., :3] * al
     if t > T_CARD:
         k = min((t - T_CARD) / 0.6, 1)
         c = comp(CARD.copy(), CL, t - T_CARD)
