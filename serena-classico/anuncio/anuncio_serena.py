@@ -9,6 +9,8 @@ sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 
 OUT = sys.argv[1]; PREV = sys.argv[2:]
+import os
+TRAF = os.environ.get('VERSAO') == 'trafego'   # versão só para o tráfego: chamada de Natal
 W, H, FPS = 1080, 1920, 30
 IMG = '/home/user/print/serena-classico/fotos/novas-0812/serena-'
 FOTOS = [IMG + f'{n}.jpg' for n in (57, 60, 58, 61, 59)]
@@ -33,7 +35,7 @@ FADE = (np.clip(1 - (yy - 260) / 620, 0, 1) ** 1.1 * 0.92)
 
 def layer(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
 HEAD = []
-a = layer(); paste(a, solid_text('O ANEL QUE ELA SONHA EM GANHAR', caps_font(32, 600), (132, 101, 46), 3), W / 2, 250, anchor='center'); HEAD.append((a, 0.3, 16))
+a = layer(); paste(a, solid_text('VAI PEDIR ELA EM CASAMENTO NO NATAL?' if TRAF else 'O ANEL QUE ELA SONHA EM GANHAR', caps_font(31 if TRAF else 32, 600), (132, 101, 46), 3), W / 2, 250, anchor='center'); HEAD.append((a, 0.3, 16))
 a = layer()
 caps = solid_text('SOLITÁRIO', caps_font(50, 500), INK, 2); scr = gold_text('Serena', script_font(200))
 cw, ch = ink_size(caps); sw, sh = ink_size(scr); left = W / 2 - sw / 2
@@ -67,7 +69,7 @@ CL.append((a, 0.4, 18))
 a = layer(); lay = solid_text('OURO 18K  ·  GARANTIA VITALÍCIA', caps_font(28, 600), (132, 101, 46), 2); paste(a, lay, W / 2, y, anchor='center'); y += ink_size(lay)[1] + 70; CL.append((a, 0.6, 12))
 a = layer(); y = price_block(a, W / 2, y, 'R$ 1.799,10', 'ou 10x de R$ 199,90 sem juros', size=86, anchor='center'); CL.append((a, 0.8, 16))
 a = layer(); y += 80
-for ln, col, sz in (('ALÉM DO SERENA, TEMOS OUTRAS OPÇÕES.', (132, 101, 46), 29), ('FALE COM A GENTE NO BOTÃO ABAIXO', INK, 31)):
+for ln, col, sz in ((('AINDA DÁ TEMPO DE GARANTIR O ANEL DELA.', INK, 31),) if TRAF else ()) + (('ALÉM DO SERENA, TEMOS OUTRAS OPÇÕES.', (132, 101, 46), 29), ('FALE COM A GENTE NO BOTÃO ABAIXO', INK, 31)):
     lay = solid_text(ln, caps_font(sz, 600), col, 2); paste(a, lay, W / 2, y, anchor='center'); y += ink_size(lay)[1] + 22
 print('card bottom', y); CL.append((a, 1.3, 12))
 
