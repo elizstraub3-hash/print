@@ -1,5 +1,5 @@
 """Story 'Não seja o Grinch deste Natal' — só texto, sem a imagem do personagem (direitos autorais).
-Fundo verde-noite + pattern da logo (mesmo dos trios), bolas e pinheiro desenhados, neve caindo.
+Fundo verde-noite + pattern da logo (mesmo dos trios), bolas desenhadas + PNG dos presentes na base, neve caindo.
 Saídas: story-nao-seja-grinch.jpg (estático) e .mp4 (10 s, textos entram subindo, neve animada)."""
 import sys, subprocess
 import numpy as np
@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, '/home/user/print'); sys.path.insert(0, '/home/user/print/feed')
 from shimmer_style import *
 from story_nativo_lib import emoji
-from natal_deco import hang, pine
+from natal_deco import hang, png
 
 D = '/home/user/print/stories/natal-grinch/'
 W, H, FPS, DUR = 1080, 1920, 30, 10.0
@@ -26,6 +26,7 @@ BGI = Image.fromarray(base.astype(np.uint8)).convert('RGBA')
 for x, l, r, kd in ((110, 330, 52, 'gold'), (230, 250, 38, 'red'), (335, 200, 28, 'gold'),
                     (W - 110, 340, 52, 'gold'), (W - 230, 245, 38, 'red'), (W - 335, 195, 28, 'gold')):
     hang(BGI, x, l, r, kd)
+png(BGI, 'presentes', 470, W / 2, 1800)   # presentes na base, longe do texto
 BG = np.asarray(BGI, np.float32)[..., :3]
 
 
@@ -39,7 +40,7 @@ def Cem(im, lay, y, em, esz):
     w, h = ink_size(lay); e = emoji(em, esz); x = W / 2 - (e.width + 16) / 2
     paste(im, lay, x, y, anchor='center'); im.alpha_composite(e, (int(x + w / 2 + 16), int(y + h / 2 - e.height / 2))); return y + h
 
-LAY = []; y = 560
+LAY = []; y = 430
 a = L(); y = C(a, solid_text('NÃO SEJA O', caps_font(56, 600), GOLDC, 10), y); LAY.append((a, 0.3))
 b = L(); y = C(b, halo(gold_text('Grinch', script_font(270))), y + 6); LAY.append((b, 0.8))
 c = L(); y = Cem(c, solid_text('DESTE NATAL', caps_font(56, 600), GOLDC, 10), y + 10, '💚', 58); LAY.append((c, 1.3))
@@ -58,7 +59,7 @@ def snow(t):
     m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
     for x0, y0, r, v, ph in FL:
         y_ = (y0 + v * t) % H; x_ = x0 + 14 * np.sin(t * 0.8 + ph)
-        if 470 < y_ < 1500 and 120 < x_ < 960: continue          # sem neve sobre o texto
+        if 340 < y_ < 1820 and 120 < x_ < 960: continue          # sem neve sobre texto e presentes
         d.ellipse((x_ - r, y_ - r, x_ + r, y_ + r), fill=200)
     return (np.asarray(m.filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255 * 0.4)[..., None]
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3

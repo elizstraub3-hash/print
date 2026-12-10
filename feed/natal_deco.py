@@ -104,3 +104,20 @@ def decorate(im, side, seed=0, text_band=(330, 1000)):
     if side == 'top':
         hang(im, 160, 150, 38, 'gold'); hang(im, 270, 85, 28, 'red')
         hang(im, W - 160, 150, 38, 'gold'); hang(im, W - 270, 85, 28, 'red')
+
+
+def png(im, name, w, cx, bottom, shadow=True):
+    """Cola um PNG de /assets/natal-pngs (recorte pronto) com largura w, centro x=cx, base em y=bottom.
+    Só reduz (nunca amplia) e aplica uma sombra suave de contato no chão."""
+    from PIL import Image, ImageFilter
+    p = Image.open(f'/home/user/print/assets/natal-pngs/{name}.png').convert('RGBA')
+    bb = p.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox(); p = p.crop(bb)
+    w = min(w, p.width); p = p.resize((w, round(p.height * w / p.width)), Image.LANCZOS)
+    p.putalpha(p.getchannel('A').point(lambda v: min(255, int(v * 1.01 + 0.5))))
+    x, y = int(cx - p.width / 2), int(bottom - p.height)
+    if shadow:
+        s = Image.new('RGBA', im.size, (0, 0, 0, 0)); from PIL import ImageDraw
+        ImageDraw.Draw(s).ellipse((cx - w * 0.42, bottom - 14, cx + w * 0.42, bottom + 14), fill=(0, 0, 0, 110))
+        im.alpha_composite(s.filter(ImageFilter.GaussianBlur(14)))
+    im.alpha_composite(p, (x, y))
+    return y

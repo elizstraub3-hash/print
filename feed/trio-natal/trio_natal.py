@@ -10,8 +10,8 @@ sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 from story_nativo_lib import emoji
 sys.path.insert(0, '/home/user/print/feed')
-from natal_deco import decorate
-SIDES = ('left','top','right')
+from natal_deco import decorate, png
+SIDES = (None,'top','right')   # post 1 já tem os presentes
 
 D = '/home/user/print/feed/trio-natal/'
 W, H, N = 1080, 1350, 3
@@ -57,11 +57,12 @@ def block(im, items, top):
 
 
 def post1(im):   # presente
+    png(im, 'presentes', 520, W / 2, 1255)
     block(im, [(caps('O PRESENTE DE NATAL', 40, GOLDC, 8, 700), 26),
                (halo(gold_text('para quem', script_font(170))), 0),
                (halo(gold_text('você ama', script_font(170))), 60),
                (caps('ALIANÇAS · SOLITÁRIOS · JOIAS', 30, SOFT, 5), 18),
-               (caps('EM OURO 18K', 30, SOFT, 5), 0)], None)
+               (caps('EM OURO 18K', 30, SOFT, 5), 0)], 200)
 
 
 def post2(im):   # centro: marca + boas festas
@@ -69,7 +70,8 @@ def post2(im):   # centro: marca + boas festas
     logo = logo.resize((360, round(logo.height * 360 / logo.width)), Image.LANCZOS)
     items = [(halo(gold_text('Boas Festas', script_font(185))), 40)]
     tmp = Image.new('RGBA', (W, H)); h = logo.height + 90 + sum(ink_size(l)[1] + g for l, g in items) + 60
-    y0 = (H - h) / 2
+    y0 = 175
+    png(im, 'arvore', 430, W / 2, 1275)
     im.alpha_composite(logo, ((W - logo.width) // 2, int(y0)))
     y = block(im, items, y0 + logo.height + 90)
     Cem(im, caps('OBRIGADA POR FAZER PARTE DO NOSSO ANO', 27, SOFT, 4), y, '🎄', 40)
