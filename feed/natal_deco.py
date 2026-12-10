@@ -99,10 +99,8 @@ def decorate(im, side, seed=0, text_band=(330, 1000)):
     snow(im, seed=seed + 3, avoid=text_band)
     if side in ('left', 'both'):
         hang(im, 120, 190, 46, 'gold'); hang(im, 225, 120, 34, 'red'); hang(im, 320, 70, 26, 'gold')
-        bx, by = pine(im, 'bl', 0.85, seed + 1);
     if side in ('right', 'both'):
         hang(im, W - 120, 200, 46, 'gold'); hang(im, W - 225, 115, 34, 'red'); hang(im, W - 320, 65, 26, 'gold')
-        pine(im, 'br', 0.85, seed + 2)
     if side == 'top':
         hang(im, 160, 150, 38, 'gold'); hang(im, 270, 85, 28, 'red')
         hang(im, W - 160, 150, 38, 'gold'); hang(im, W - 270, 85, 28, 'red')

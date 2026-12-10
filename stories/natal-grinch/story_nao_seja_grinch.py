@@ -26,7 +26,6 @@ BGI = Image.fromarray(base.astype(np.uint8)).convert('RGBA')
 for x, l, r, kd in ((110, 330, 52, 'gold'), (230, 250, 38, 'red'), (335, 200, 28, 'gold'),
                     (W - 110, 340, 52, 'gold'), (W - 230, 245, 38, 'red'), (W - 335, 195, 28, 'gold')):
     hang(BGI, x, l, r, kd)
-pine(BGI, 'bl', 1.0, 11); pine(BGI, 'br', 1.0, 12)
 BG = np.asarray(BGI, np.float32)[..., :3]
 
 
