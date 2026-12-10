@@ -10,7 +10,7 @@ sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 from story_nativo_lib import emoji
 sys.path.insert(0, '/home/user/print/feed')
-from natal_deco import decorate
+from natal_deco import decorate, png
 SIDES = ('left',None,'right')
 
 D = '/home/user/print/feed/trio-serena/'
@@ -58,11 +58,12 @@ def block(im, items, top):
 
 
 def post1(im):   # o nome
+    png(im, 'arvore', 360, W / 2, 1280)
     block(im, [(caps('SOLITÁRIO', 44, GOLDC, 8, 600), 6),
                (halo(gold_text('Serena', script_font(210))), 56),
                (caps('SERENA VEM DE SERENIDADE:', 29, SOFT, 4), 16),
                (caps('A CALMA DE UM AMOR SEGURO,', 29, SOFT, 4), 16),
-               (caps('QUE NÃO PRECISA DE PRESSA.', 29, SOFT, 4), 0)], None)
+               (caps('QUE NÃO PRECISA DE PRESSA.', 29, SOFT, 4), 0)], 290)
 
 
 def post2(im):   # foto do Serena, sangrada
@@ -74,9 +75,10 @@ def post2(im):   # foto do Serena, sangrada
 
 
 def post3(im):   # natal + preço
+    png(im, 'presentes', 380, W / 2, 1290)
     y = block(im, [(caps('VAI PEDIR ELA EM CASAMENTO', 31, GOLDC, 5, 700), 14),
                (Cem_lay := caps('NO NATAL?', 31, GOLDC, 5, 700), 30),
-               (halo(gold_text('Ainda dá tempo', script_font(122))), 70)], 330)
+               (halo(gold_text('Ainda dá tempo', script_font(122))), 70)], 250)
     lab = txt('À VISTA NO PIX', 26, SOFT, 700); y = C(im, lab, y) + 14
     y = C(im, txt('R$ 1.799,10', 76, IVO, 600), y) + 16
     y = C(im, txt('ou 10x de R$ 199,90 sem juros', 34, SOFT, 500), y) + 64
