@@ -9,6 +9,9 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 from story_nativo_lib import emoji
+sys.path.insert(0, '/home/user/print/feed')
+from natal_deco import decorate
+SIDES = ('left',None,'right')
 
 D = '/home/user/print/feed/trio-serena/'
 W, H, N = 1080, 1350, 3
@@ -73,7 +76,7 @@ def post2(im):   # foto do Serena, sangrada
 def post3(im):   # natal + preço
     y = block(im, [(caps('VAI PEDIR ELA EM CASAMENTO', 31, GOLDC, 5, 700), 14),
                (Cem_lay := caps('NO NATAL?', 31, GOLDC, 5, 700), 30),
-               (halo(gold_text('Ainda dá tempo', script_font(122))), 70)], 250)
+               (halo(gold_text('Ainda dá tempo', script_font(122))), 70)], 330)
     lab = txt('À VISTA NO PIX', 26, SOFT, 700); y = C(im, lab, y) + 14
     y = C(im, txt('R$ 1.799,10', 76, IVO, 600), y) + 16
     y = C(im, txt('ou 10x de R$ 199,90 sem juros', 34, SOFT, 500), y) + 64
@@ -82,7 +85,9 @@ def post3(im):   # natal + preço
 
 
 for i, fn in enumerate((post1, post2, post3)):
-    im = BG.crop((i * W, 0, (i + 1) * W, H)).copy(); fn(im)
+    im = BG.crop((i * W, 0, (i + 1) * W, H)).copy()
+    if SIDES[i]: decorate(im, SIDES[i], seed=i * 10)
+    fn(im)
     im.convert('RGB').save(f'{D}trio-serena-{i + 1}.jpg', quality=100, subsampling=0)
 g = Image.new('RGB', (3 * 1012 + 8, 1350), (255, 255, 255))
 for i in range(3):

@@ -9,6 +9,9 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 from story_nativo_lib import emoji
+sys.path.insert(0, '/home/user/print/feed')
+from natal_deco import decorate
+SIDES = ('left','top','right')
 
 D = '/home/user/print/feed/trio-natal/'
 W, H, N = 1080, 1350, 3
@@ -83,7 +86,9 @@ def post3(im):   # como comprar
 
 
 for i, fn in enumerate((post1, post2, post3)):
-    im = BG.crop((i * W, 0, (i + 1) * W, H)).copy(); fn(im)
+    im = BG.crop((i * W, 0, (i + 1) * W, H)).copy()
+    if SIDES[i]: decorate(im, SIDES[i], seed=i * 10)
+    fn(im)
     im.convert('RGB').save(f'{D}trio-natal-{i + 1}.jpg', quality=100, subsampling=0)
 # prévia de como fica a linha no perfil (corte 3:4 do grid)
 g = Image.new('RGB', (3 * 1012 + 8, 1350), (255, 255, 255))
