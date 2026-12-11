@@ -43,8 +43,10 @@ def hang(im, x, length, r, kind='gold'):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).line([(x, 0), (x, length)], fill=200, width=2)
     im.alpha_composite(gold_fill(m))
     b = bauble(r, kind)
-    sh = Image.new('RGBA', b.size, (0, 0, 0, 0)); sh.putalpha(b.getchannel('A').filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.45)))
-    im.alpha_composite(sh, (int(x - r + 6), int(length - r // 5 + 10)))
+    P = 30                                          # margem p/ o desfoque da sombra não virar quadrado
+    a = Image.new('L', (b.width + 2 * P, b.height + 2 * P), 0); a.paste(b.getchannel('A'), (P, P))
+    sh = Image.new('RGBA', a.size, (0, 0, 0, 0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.45)))
+    im.alpha_composite(sh, (int(x - r + 6 - P), int(length - r // 5 + 10 - P)))
     im.alpha_composite(b, (int(x - r), int(length - r // 5)))
 
 

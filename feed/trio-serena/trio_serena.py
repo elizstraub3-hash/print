@@ -10,7 +10,7 @@ sys.path.insert(0, '/home/user/print')
 from shimmer_style import *
 from story_nativo_lib import emoji
 sys.path.insert(0, '/home/user/print/feed')
-from natal_deco import decorate, png
+from natal_deco import decorate, png, hang
 SIDES = ('left',None,'right')
 
 D = '/home/user/print/feed/trio-serena/'
@@ -72,6 +72,24 @@ def post2(im):   # foto do Serena, sangrada
     y0 = (src.height - ch) / 2
     ph = src.resize((W, H), Image.LANCZOS, box=(0, y0, src.width, y0 + ch))
     im.paste(ph.convert('RGBA'), (0, 0))
+    # enfeites pendurados no topo (longe do anel)
+    for x, l, r, kd in ((90, 210, 46, 'gold'), (200, 140, 34, 'red'), (300, 90, 26, 'gold'),
+                        (W - 90, 220, 46, 'gold'), (W - 200, 145, 34, 'red'), (W - 300, 95, 26, 'gold')):
+        hang(im, x, l, r, kd)
+    # Papai Noel espiando do canto inferior direito + balão "Ho ho ho!"
+    sp = Image.open('/home/user/print/assets/natal-pngs/papai-noel.png').convert('RGBA')
+    sp = sp.crop((0, 0, sp.width, 700))
+    sp = sp.resize((560, round(700 * 560 / sp.width)), Image.LANCZOS).rotate(14, resample=Image.BICUBIC, expand=True)
+    sx, sy = W - sp.width + 110, H - sp.height + 60
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.alpha_composite(Image.merge('RGBA', [sp.getchannel('A').point(lambda v: 0)] * 3 + [sp.getchannel('A').point(lambda v: v * 90 // 255)]), (sx - 14, sy + 10))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+    im.alpha_composite(sp, (sx, sy))
+    bub = Image.new('RGBA', (370, 130), (0, 0, 0, 0)); from PIL import ImageDraw
+    d = ImageDraw.Draw(bub); d.rounded_rectangle((4, 14, 320, 124), 55, fill=(250, 245, 236, 245), outline=GOLDC, width=3)
+    d.polygon([(290, 30), (366, 2), (310, 62)], fill=(250, 245, 236, 245)); d.line([(292, 28), (366, 2), (312, 60)], fill=GOLDC, width=3)
+    lay, _ = solid_text('Ho ho ho!', script_font(56), (150, 22, 34))
+    bub.alpha_composite(lay, ((324 - lay.width) // 2, 14 + (110 - lay.height) // 2))
+    im.alpha_composite(bub, (sx - 285, sy + 150))
 
 
 def post3(im):   # natal + preço
