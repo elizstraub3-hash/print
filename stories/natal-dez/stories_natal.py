@@ -117,3 +117,15 @@ y = stack(im, [(halo(gold_text('Obrigada', script_font(230))), 40),
                (txt('Um Natal cheio de amor para vocês', 40, SOFT, 500), 0)], y)
 png(im, 'arvore', 250, W / 2, 1740)
 save(im, 'story-5-obrigada.jpg')
+
+# 6) Feliz Natal
+im = bg(); baubles(im); snow(im, n=80, seed=16, avoid=(380, 1850))
+y = stack(im, [(caps('DESDE JÁ, A SHIMMER DESEJA', 36, GOLDC, 6, 700), 10),
+               (caps('A VOCÊ E À SUA FAMÍLIA', 36, GOLDC, 6, 700), 40),
+               (halo(gold_text('Feliz', script_font(230))), 0),
+               (halo(gold_text('Natal', script_font(230))), 70),
+               (txt('Que a sua noite seja cheia de amor,', 42, IVO, 500), 12),
+               (txt('união e momentos que ficam', 42, IVO, 500), 12),
+               (txt('para sempre.', 42, IVO, 500), 0)], 440)
+png(im, 'arvore', 260, W / 2, 1740)
+save(im, 'story-6-feliz-natal.jpg')

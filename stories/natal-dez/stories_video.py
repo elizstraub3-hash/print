@@ -10,7 +10,8 @@ JOBS = [('story-1-presente-de-natal', [(120, 380, 960, 1780)]),
         ('story-2-presenteie-com-facilidade', [(120, 380, 960, 1780)]),
         ('story-3-serena-foto', [(150, 200, 930, 1750)]),
         ('story-4-serena-ainda-da-tempo', [(80, 380, 1000, 1780)]),
-        ('story-5-obrigada', [(120, 380, 960, 1780)])]
+        ('story-5-obrigada', [(120, 380, 960, 1780)]),
+        ('story-6-feliz-natal', [(100, 380, 980, 1780)])]
 
 
 def run(name, avoid, seed):
